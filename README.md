@@ -28,6 +28,15 @@ manager that follows the standard `<repo-name>.plugin.zsh` convention.
 modem7/zsh-insulter
 ```
 
+To keep Ubuntu's "install this package" hint after the insult, load Oh My Zsh's
+`command-not-found` plugin **before** zsh-insulter (antidote loads plugins in file order):
+```
+getantidote/use-omz
+ohmyzsh/ohmyzsh path:lib
+ohmyzsh/ohmyzsh path:plugins/command-not-found
+modem7/zsh-insulter
+```
+
 **Oh My Zsh** — clone into the custom plugins directory and enable it:
 ```
 git clone https://github.com/modem7/zsh-insulter.git \
