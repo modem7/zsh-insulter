@@ -35,9 +35,12 @@ git clone https://github.com/modem7/zsh-insulter.git \
 ```
 then add `zsh-insulter` to the `plugins=(...)` array in `~/.zshrc`.
 
-> **Note:** Oh My Zsh's own bundled `command-not-found` plugin hooks the same
-> `command_not_found_handler`. If you have both enabled, whichever loads last
-> wins — don't load both.
+> **Note:** Oh My Zsh's own bundled `command-not-found` plugin (and Ubuntu's
+> `/etc/zsh_command_not_found`) hook the same `command_not_found_handler`. In
+> zsh, if one of them is loaded **before** zsh-insulter, the insult is printed
+> first and the earlier handler (e.g. Ubuntu's "install this package" hint) runs
+> afterwards. If it is loaded **after** zsh-insulter, it replaces the insulter,
+> so keep zsh-insulter last of the two. The exit status is always 127.
 
 **zinit / zi** — add to your `.zshrc`:
 ```

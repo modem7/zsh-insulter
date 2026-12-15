@@ -1,3 +1,11 @@
+# zsh only: remember a handler defined earlier (another plugin, or Ubuntu's
+# /etc/zsh_command_not_found) so it can be chained after the insult.
+if [ -n "${ZSH_VERSION:-}" ] && [ -z "${_ZSH_INSULTER_LOADED:-}" ]; then
+    _ZSH_INSULTER_LOADED=1
+    (( ${+functions[command_not_found_handler]} )) &&
+        functions[_zsh_insulter_prev_handler]=$functions[command_not_found_handler]
+fi
+
 command_not_found_handler () {
     local INSULTS=(
         "Do you know anything at all, or is the confidence just a hobby?"
@@ -125,6 +133,11 @@ command_not_found_handler () {
 
     printf '%s' "$(tput bold)$(tput setaf 7)$(shuf -n 1 -e "${INSULTS[@]}")$(tput sgr0)"
     echo ""
+
+    # Chain to the previously defined handler (e.g. Ubuntu's "install this package" hint)
+    if [ -n "${ZSH_VERSION:-}" ] && (( ${+functions[_zsh_insulter_prev_handler]} )); then
+        _zsh_insulter_prev_handler "$@" >&2
+    fi
 
     # Return the exit code normally returned on invalid command
     return 127
