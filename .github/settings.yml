@@ -7,7 +7,7 @@ repository:
   description: >-
     Randomly insults the user when they type an invalid command.
   homepage: ""
-  topics: zsh, shell, oh-my-zsh, zsh-plugin, antidote, zinit, terminal, cli, fun, prank
+  topics: zsh, zsh-plugin, oh-my-zsh, antidote, zinit, command-not-found, insults, shell, terminal, humor
   private: false
   has_issues: true
   has_wiki: false

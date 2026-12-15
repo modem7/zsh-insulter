@@ -8,3 +8,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Claude
+.claude/
+
+# desloppify
+.desloppify/
