@@ -6,7 +6,15 @@ Heavily based on [hkbakke's bash-insulter](https://github.com/hkbakke/bash-insul
 
 Edit the insults list as needed :)
 
-<img width="592" height="196" alt="image" src="https://github.com/user-attachments/assets/76559e8b-8120-4cce-8abd-c8c6a7b13558" />
+## In action
+
+Mistype a command and the shell answers back:
+
+![zsh-insulter reacting to mistyped sl, docker, git and python3 commands](docs/images/typos.png)
+
+A different insult is picked at random each time, and some address you by name:
+
+![zsh-insulter giving a fresh insult for each of five mistyped commands](docs/images/every-time-different.png)
 
 ## Installation
 
